@@ -24,7 +24,8 @@ app.get('/', (req, res) => {
 
 app.get('/api/products', (req, res) => {
 
-  db.all("SELECT * FROM products", [], (err, rows) => {
+  const result = await db.query("SELECT * FROM products");
+res.json(result.rows);
 
     if (err) {
       res.status(500).json(err)
@@ -38,25 +39,21 @@ app.get('/api/products', (req, res) => {
 })
 
 
-app.post('/api/products', (req, res) => {
+app.get("/api/products", async (req, res) => {
 
-  const { name, cost, price, stock } = req.body
+  try {
 
-  db.run(
-    `INSERT INTO products (name, cost, price, stock)
-     VALUES (?, ?, ?, ?)`,
-    [name, cost, price, stock],
-    function(err){
+    const result = await db.query("SELECT * FROM products")
 
-      if(err){
-        res.status(500).json(err)
-        return
-      }
+    res.json(result.rows)
 
-      res.json({ id: this.lastID })
+  } catch (error) {
 
-    }
-  )
+    console.error(error)
+
+    res.status(500).send("Error obteniendo productos")
+
+  }
 
 })
 
