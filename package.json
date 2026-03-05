@@ -1,0 +1,27 @@
+{
+  "name": "americanwebstoreerp",
+  "version": "1.0.0",
+  "description": "ERP American Web Store",
+  "main": "main.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "appId": "com.americanwebstore.erp",
+    "productName": "American Web Store ERP",
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.business"
+    }
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "pg": "^8.19.0",
+    "sqlite3": "^5.1.7"
+  }
+}
