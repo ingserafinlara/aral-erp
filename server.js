@@ -22,7 +22,7 @@ app.get('/', (req, res) => {
 // PRODUCTS
 // =========================
 
-app.get('/api/products', (req, res) => {
+app.get('/api/products', async (req, res) => {
 
   const result = await db.query("SELECT * FROM products");
 res.json(result.rows);
